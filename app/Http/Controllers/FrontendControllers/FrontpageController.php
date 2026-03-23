@@ -70,7 +70,7 @@ class FrontpageController extends Controller
         // dd($data);
         if ($data) {
             if ($data['template'] == 'posttypeTemplate-service') {
-                $posts = [];
+                $posts = PostModel::where('post_type', $data->id)->where('status', '1')->orderBy('post_order', 'asc')->paginate(9);
                 $majorServices = PostModel::where('post_type', $data->id)->where('post_category', 19)->orderBy('id')->where('status', '1')->get();
                 $medicalServices = PostModel::where('post_type', $data->id)->where('post_category', 18)->orderBy('id')->where('status', '1')->get();
                 $bloodRelatedTreatments = PostModel::where('post_type', $data->id)->where('post_category', 20)->orderBy('id')->where('status', '1')->get();
