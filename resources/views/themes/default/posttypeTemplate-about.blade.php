@@ -3,50 +3,48 @@
 @section('meta_keyword', $data->meta_keyword)
 @section('meta_description', $data->meta_description)
 @section('new_css')
-    <link href="{{ asset('themes-assets/css/bootstrap.min.css') }}" rel="stylesheet" media="screen">
+    <link href="{{ asset('themes-assets-old/css/bootstrap.min.css') }}" rel="stylesheet" media="screen">
     <!-- SlickNav Css -->
-    <link href="{{ asset('themes-assets/css/slicknav.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('themes-assets-old/css/slicknav.min.css') }}" rel="stylesheet">
     <!-- Swiper Css -->
-    <link rel="stylesheet" href="{{ asset('themes-assets/css/swiper-bundle.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('themes-assets-old/css/swiper-bundle.min.css') }}">
     <!-- Font Awesome Icon Css-->
-    <link href="{{ asset('themes-assets/css/all.css') }}" rel="stylesheet" media="screen">
+    <link href="{{ asset('themes-assets-old/css/all.css') }}" rel="stylesheet" media="screen">
     <!-- Animated Css -->
-    <link href="{{ asset('themes-assets/css/animate.css') }}" rel="stylesheet">
+    <link href="{{ asset('themes-assets-old/css/animate.css') }}" rel="stylesheet">
     <!-- Magnific Popup core CSS file -->
-    <link rel="stylesheet" href="{{ asset('themes-assets/css/magnific-popup.css') }}">
+    <link rel="stylesheet" href="{{ asset('themes-assets-old/css/magnific-popup.css') }}">
     <!-- Main custom Css -->
-    <link href="{{ asset('themes-assets/css/custom.css') }}" rel="stylesheet" media="screen">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.css"
-        integrity="sha512-6lLUdeQ5uheMFbWm3CP271l14RsX1xtx+J5x2yeIDkkiBpeVTNhTqijME7GgRKKi6hCqovwCoBTlRBEC20M8Mg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="{{ asset('themes-assets-old/css/custom.css') }}" rel="stylesheet" media="screen">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.css" integrity="sha512-6lLUdeQ5uheMFbWm3CP271l14RsX1xtx+J5x2yeIDkkiBpeVTNhTqijME7GgRKKi6hCqovwCoBTlRBEC20M8Mg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 @endsection
 @section('scripts')
     {{-- <script src="js/bootstrap.min.js"></script> --}}
     <!-- Validator js file -->
-    <script src="{{ asset('themes-assets/js/validator.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/validator.min.js') }}"></script>
     <!-- SlickNav js file -->
-    <script src="{{ asset('themes-assets/js/jquery.slicknav.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/jquery.slicknav.js') }}"></script>
     <!-- Swiper js file -->
-    <script src="{{ asset('themes-assets/js/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/swiper-bundle.min.js') }}"></script>
     <!-- Counter js file -->
-    <script src="{{ asset('themes-assets/js/jquery.waypoints.min.js') }}"></script>
-    <script src="{{ asset('themes-assets/js/jquery.counterup.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/jquery.waypoints.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/jquery.counterup.min.js') }}"></script>
     <!-- Magnific js file -->
-    <script src="{{ asset('themes-assets/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/jquery.magnific-popup.min.js') }}"></script>
     <!-- SmoothScroll -->
-    <script src="{{ asset('themes-assets/js/SmoothScroll.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/SmoothScroll.js') }}"></script>
     <!-- Parallax js -->
-    <script src="{{ asset('themes-assets/js/parallaxie.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/parallaxie.js') }}"></script>
     <!-- MagicCursor js file -->
-    <script src="{{ asset('themes-assets/js/gsap.min.js') }}"></script>
-    <script src="{{ asset('themes-assets/js/magiccursor.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/gsap.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/magiccursor.js') }}"></script>
     <!-- Text Effect js file -->
-    <script src="{{ asset('themes-assets/js/SplitText.js') }}"></script>
-    <script src="{{ asset('themes-assets/js/ScrollTrigger.min.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/SplitText.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/ScrollTrigger.min.js') }}"></script>
     <!-- Wow js file -->
-    <script src="{{ asset('themes-assets/js/wow.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/wow.js') }}"></script>
     <!-- Main Custom js file -->
-    <script src="{{ asset('themes-assets/js/function.js') }}"></script>
+    <script src="{{ asset('themes-assets-old/js/function.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"
         integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -159,7 +157,7 @@
                     <div class="subpage-header-box">
                         <h1 class="text-anime-style-3">About Us</h1>
                         <ol class="breadcrumb wow fadeInUp">
-                            <li><a href="index.html">Home</a></li>
+                            <li><a href="{{ url('/') }}">Home</a></li>
                             <li>About Us</li>
                         </ol>
                     </div>
@@ -200,13 +198,13 @@
                         <div class="page-about-image">
                             <div class="page-about-image-1">
                                 <figure class="image-anime reveal">
-                                    <img src="{{ asset('themes-assets/images/hos.png') }}" alt="">
+                                    <img src="{{ asset('themes-assets-old/images/hos.png') }}" alt="">
                                 </figure>
                             </div>
 
                             <div class="page-about-image-2">
                                 <figure class="image-anime reveal">
-                                    <img src="{{ asset('themes-assets/images/hoss.png') }}" alt="">
+                                    <img src="{{ asset('themes-assets-old/images/hoss.png') }}" alt="">
                                 </figure>
                             </div>
                         </div>
@@ -297,9 +295,6 @@
                                 @endif
                             @endforeach
                         </div>
-
-
-
                     </div>
                     <!-- Services Item End -->
                 </div>
@@ -368,7 +363,7 @@
                     <div class="health-services-content">
                         <h2 class="wow fadeInUp">{{ $carehealths[0]->post_title }}</h2>
                         {!! $carehealths[0]->post_content !!}
-                      
+
 
                     </div>
                     <!-- health Services Content End -->
@@ -412,8 +407,6 @@
     <!-- health Services Section End  -->
     <div class="serve">
         <div class="container">
-
-
             <div class="row">
                 @foreach ($statistics as $stats)
                     <div class="col-md-3 col-6">
@@ -444,11 +437,11 @@
                         <!-- Specialist Item End -->
                     </div>
                 @endforeach
-               
+
             </div>
         </div>
     </div>
-   
+
     <div class="clients-testimonials bb">
         <div class="container">
             <div class="row section-row">

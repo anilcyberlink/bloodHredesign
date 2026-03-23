@@ -1,220 +1,396 @@
 @extends('themes.default.common.master')
 @section('content')
-    <!-- ============================Slider============================== -->
-    <section class="slider">
-        <div class="slick-carousel m-slides-0"
-             data-slick='{"slidesToShow": 1, "arrows": true, "dots": false, "speed": 700,"fade": true,"cssEase": "linear"}'>
-             @if($banner->count()>0)
-             @foreach($banner as $row)
+
+<section class="slider">
+    <div class="slick-carousel m-slides-0 "
+        data-slick='{"slidesToShow": 1, "infinite": true, "autoplay": true, "arrows": true, "dots": false, "speed": 700,"fade": true,"cssEase": "linear"}'>
+        @foreach($banner as $row)
             <div class="slide-item align-v-h  bg-overlay">
-                <div class="bg-img"><img src="{{asset('uploads/banners/'.$row->picture)}}" alt="slide img">
+                <div class="bg-img">
+                    <img src="{{asset('uploads/banners/'.$row->picture)}}" alt="slide img">
                 </div>
                 <div class="container">
-
                     <div class="row align-items-center">
                         <div class="col-sm-12 col-md-12 col-lg-12 col-xl-7">
                             <div class="slide__content">
-                                <span
-                                    class="slide__subtitle text-white">{{$row->title}}</span>
-                                <h2 class="slide__title text-white">{{$row->caption}} </h2>
-                                <p class="slide__desc text-white">{!!$row->banner_content!!}</p>
-                                <div class="d-flex flex-wrap align-items-center">
-                                    @if($row->link)
-                                    <a href="{{ $row->link }}" target="_blank"  class="btn btn__white btn__rounded mr-30"><span>{{$row->link_title?$row->link_title:'Read More'}}</span><i class="icon-arrow-right"></i>
-                                    </a>
-                                    @endif
-                                       <!--  <a class="video__btn video__btn-white popup-video"
-                                          href="https://www.youtube.com/watch?v=nrJtHemSPW4">
-                                          <div class="video__player">
-                                            <i class="fa fa-play"></i>
-                                          </div>
-                                          <span class="video__btn-title color-secondary">Watch Our Video!</span>
-                                        </a> -->
-                                </div>
-                            </div><!-- /.slide-content -->
-                        </div><!-- /.col-xl-7 -->
-                    </div><!-- /.row -->
-                </div><!-- /.container -->
-            </div><!-- /.slide-item -->
-             @endforeach
-             @endif
-
-
-        </div><!-- /.carousel -->
-    </section><!-- /.slider -->
-
-    <!-- ======================Features Layout 3 ========================= -->
-    @if($whyus->count()>0)
-    <section class="features-layout3 py-0">
-        <div class="container">
-            <div class="row row-no-gutter feature-wrapper">
-                <!-- Feature item #1 -->
-                @foreach($whyus as $row)
-                    <div class="col-sm-12 col-md-3">
-                        <div class="feature-item">
-                            <div class="feature__content">
-                                <div class="feature__icon">
-                                    <i class="icon-{{$row->icon}}"></i>
-                                </div>
-                                <h4 class="feature__title">{{$row->title}}</h4>
-                            </div><!-- /.feature__content -->
-                        </div><!-- /.feature-item -->
-                    </div><!-- /.col-md-4 -->
-                @endforeach
-
-            </div><!-- /.row -->
-        </div><!-- /.row -->
-        </div><!-- /.container -->
-    </section>
-    @endif
-    <!-- /.Features Layout 3 -->
-    <!-- ========================About Layout 1=========================== -->
-    <section class="about-layout1 pb-3">
-        <div class="container">
-            <div class="row">
-
-            </div><!-- /.row -->
-            <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-6">
-                    <div class="heading-layout2">
-                        <h3 class="heading__title mb-40">
-                            Blood And Multispeciality Hospital And Research Center Private Hospital
-                        </h3>
-                    </div><!-- /heading -->
-                    <div class="about__Text">
-                        <p class="mb-30">{!! $about->caption !!}</p>
-                        <div class="d-flex align-items-center mb-30">
-                            <a href="{{ url('page/' . posttype_url($about->uri)) }}" class="btn btn__primary btn__outlined btn__rounded mr-30">
-                                Read More</a>
+                                <span class="slide__subtitle text-white">{{$row->title}}</span>
+                                <h2 class="slide__title text-white">{{$row->caption}}</h2>
+                                <p class="slide__desc text-white">
+                                    {!!$row->banner_content!!}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-12 col-md-12 col-lg-6">
-                    <div class="video-banner">
-                        @if($about->uid)
-                        <img src="https://img.youtube.com/vi/{{$about->uid}}/maxresdefault.jpg">
-                        <a class="video__btn video__btn-white popup-video" href="https://www.youtube.com/watch?{{$about->uid}}">
-                        <div class="video__player">
-                            <i class="fa fa-play"></i>
+            </div>
+        @endforeach
+    </div>
+</section>
+<!-- /.slider -->
+<!-- ========================
+      CTA
+    =========================== -->
+<section class=" pt-60 pb-60 bg-primary-light">
+    <div class="container">
+        <div class="fancybox-layout1  ">
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="{{ url('page/' . posttype_url($team->uri)) }}" class="fancybox-item d-flex align-items-center bg-white hover">
+                        <div class="fancybox__icon">
+                            <i class="icon-doctor"></i>
                         </div>
-                        </a>
-                        @else
-                            <img src="{{asset('uploads/original/' . $about->banner)}}" alt="about">
-                        @endif
-
-                    </div>
+                        <div class="fancybox__content">
+                            <h4 class="fancybox__title">Find a doctor</h4>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ url('page/' . posttype_url($contact_us->uri)) }}" class="fancybox-item d-flex align-items-center bg-white hover">
+                        <div class="fancybox__icon">
+                            <i class="icon-call"></i>
+                        </div>
+                        <div class="fancybox__content">
+                            <h4 class="fancybox__title"> Send inquiry</h4>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ route('appointment') }}" class="fancybox-item d-flex align-items-center bg-white hover">
+                        <div class="fancybox__icon">
+                            <i class="icon-call3"></i>
+                        </div>
+                        <div class="fancybox__content">
+                            <h4 class="fancybox__title">Online Appointment </h4>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
-@if($services->count()>0)
-    <section class="services-layout2 services-carousel bg-primary pt-60 pb-60">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-6">
-                    <div class="heading-layout1 heading-light mb-60">
-                        <h3 class="heading__title">{{$service->post_type}}</h3>
-                        <p class="heading__desc">{{$service->caption}}</p>
-                    </div>
+    </div>
+</section>
+<!-- /.CTA -->
+<!-- ========================
+        Services Layout 2
+    =========================== -->
+<section class="services-layout2 services-carousel  pt-0 pb-60 bg-primary-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-6">
+                <div class="heading-layout1  mb-60">
+                    <h3 class="heading__title">Services</h3>
+                    <p class="heading__desc">{{$service->caption}}</p>
                 </div>
+                <!-- /.heading -->
             </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="carousel-container">
-                        <div class="slick-carousel carousel-arrows-light carousel-dots-light"
-                             data-slick='{"slidesToShow": 4, "slidesToScroll": 2, "autoplay": true, "arrows": true, "dots": true, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1}}, {"breakpoint": 480, "settings": {"slidesToShow": 1}}]}'>
-                            <!-- service item #1 -->
-                            @foreach($services as $value)
-                                <div class="service-item">
-                                    <div class="service__img">
+            <!-- /.col-lg-6 -->
+        </div>
+        <!-- /.row -->
+        <div class="row">
+            <div class="col-12">
+                <div class="carousel-container ">
+                    <div class="slick-carousel" data-slick='{"slidesToShow":4,"slidesToScroll":1,"infinite":true,"pauseOnHover":true,"autoplay":true,"arrows":true,"dots":true,"responsive":[{"breakpoint":992,"settings":{"slidesToShow":2}},{"breakpoint":767,"settings":{"slidesToShow":2}},{"breakpoint":480,"settings":{"slidesToShow":1}}]}'>
+                        @foreach($services as $value)
+                            <div class="service-item">
+                                <div class="service__img">
                                     <a href="{{geturl($value['uri'], $value['page_key'])}}">
-                                    @if($value->page_thumbnail)
-                                    <img src="{{asset('uploads/medium/' . $value->page_thumbnail)}}" alt="img"loading="lazy">
-                                    @else
-                                     <img src="{{asset('images/default.png')}}" alt="img"loading="lazy">
-                                     @endif
+                                        <img src="{{ $value->page_thumbnail ? asset('uploads/medium/' . $value->page_thumbnail) : asset('themes-assets/images/services/1.jpg')}}" alt="img" loading="lazy">
                                     </a>
-                                    </div>
-                                    <div class="service__content">
-                                        <h4 class="service__title">
-                                            <a href="{{url(geturl($value['uri'], $value['page_key']))}}">
-                                                {{$value->post_title}}</a></h4>
-                                        <p class="service__desc">
-                                            {!! $value->post_excerpt !!}
-                                        </p>
-                                        <a href="{{url(geturl($value['uri'], $value['page_key']))}}"
-                                           class="btn btn__secondary btn__outlined btn__rounded">
-                                            <span>Read More</span>
-                                            <i class="icon-arrow-right"></i>
-                                        </a>
-                                    </div>
                                 </div>
-                            @endforeach
-
-                        </div>
+                                <div class="service__content">
+                                    <h4 class="service__title">
+                                        <a href="{{geturl($value['uri'], $value['page_key'])}}">{{$value->post_title}}</a>
+                                    </h4>
+                                    <p class="service__desc line-clamp-3">{!! $value->post_excerpt !!}</p>
+                                    <a href="{{geturl($value['uri'], $value['page_key'])}}" class="btn btn__secondary btn__outlined btn__rounded">
+                                        <span>Read More</span>
+                                        <i class="icon-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 d-flex justify-content-end mt--20">
-                    <a href="{{ url('page/' . posttype_url($service->uri)) }}" class="btn btn__white btn__link">
-                        <span>All Services</span>
-                        <i class="icon-arrow-right"></i>
-                    </a>
                 </div>
             </div>
         </div>
-    </section>
-@endif
-@if($media->count()>0)
-    <section class="blog-grid pb-50 pt-50">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-6 offset-lg-3">
-                    <div class="heading text-center mb-40">
-                        <h3 class="heading__title">News & Media</h3>
-                    </div>
-                </div>
-            </div>
-    <div class="row">
-    <!-- Post Item #1 -->
-    @foreach($media as $value)
-        <div class="col-sm-12 col-md-6 col-lg-4">
-            <div class="post-item">
-                <div class="post__img">
-                <a href="{{url(geturl($value['uri'], $value['page_key']))}}">
-                @if($value->page_thumbnail)
-                <img src="{{asset('uploads/medium/' . $value->page_thumbnail)}}" alt="post image"loading="lazy">
-                  @else
-                 <img src="{{asset('images/default.png')}}" alt="img" loading="lazy">
-                 @endif
+        <!-- /.row -->
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end mt--20">
+                <a href="{{ url('page/' . posttype_url($service->uri)) }}" class="btn btn__primary btn__link">
+                    <span>All Services</span>
+                    <i class="icon-arrow-right"></i>
                 </a>
-                </div><!-- /.post__img -->
-                <div class="post__body">
-                    <div class="post__meta-cat">
-                        @if($value->post_category)
-                        <a href="{{route('category.navigation',loop_category($value->post_category)->uri)}}">{{loop_category($value->post_category)->category}}</a>
-                        @else
-                        <a href="{{ url('page/' . posttype_url($news->uri)) }}">News & Media</a>
-                        @endif
-                    </div><!-- /.blog-meta-cat -->
-                    <div class="post__meta d-flex">
-                    <span class="post__meta-date">{{$value->created_at->format('M')}} {{$value->created_at->format('d')}}, {{$value->created_at->format('Y')}}</span>
-                    </div>
-                    <h4 class="post__title"><a href="{{url(geturl($value['uri'], $value['page_key']))}}">
-                            {{$value->post_title}}
-                        </a></h4>
-                    <a href="{{url(geturl($value['uri'], $value['page_key']))}}" class="btn btn__secondary btn__link btn__rounded"><span>Read More</span>
-                        <i class="icon-arrow-right"></i>
-                    </a>
-                </div><!-- /.post__body -->
-            </div><!-- /.post-item -->
+            </div>
+            <!-- /.col-12 -->
         </div>
-            @endforeach<!-- /.col-lg-4 -->
+        <!-- /.row -->
+    </div>
+    <!-- /.container -->
+</section>
+<!-- /.Services Layout 1 -->
+<!-- ======================
+      Team
+    ========================= -->
+<section class="team-layout2 pt-60 pb-60">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-6 offset-lg-3">
+                <div class="heading text-center mb-40">
+                    <h3 class="heading__title">Meet Our Specialists</h3>
+                    <p class="heading__desc"> {!! $team->content !!} </p>
+                </div>
+                <!-- /.heading -->
+            </div>
+            <!-- /.col-lg-6 -->
+        </div>
+        <!-- /.row -->
+        <div class="row">
+            <div class="col-12">
+                <div class="slick-carousel " data-slick='{
+                    "slidesToShow": 4,
+                    "slidesToScroll": 3,
+                    "infinite": true,
+                    "pauseOnHover": true,
+                    "autoplay": true,
+                    "arrows": false,
+                    "dots": true,
+                    "responsive": [
+                        {
+                        "breakpoint": 992,
+                        "settings": {
+                            "slidesToShow": 2,
+                            "slidesToScroll": 2
+                        }
+                        },
+                        {
+                        "breakpoint": 767,
+                        "settings": {
+                            "slidesToShow": 2,
+                            "slidesToScroll": 2
+                        }
+                        },
+                        {
+                        "breakpoint": 480,
+                        "settings": {
+                            "slidesToShow": 1,
+                            "slidesToScroll": 1
+                        }
+                        }
+                    ]
+                    }'>
+                    <!-- Member #1 -->
+                    @foreach($teams as $value)
+                        <div class="member">
+                            <div class="member__img">
+                                <img src="{{$value->page_thumbnail ? asset('uploads/original/' . $value->page_thumbnail) : asset('images/default.png') }}" alt="member img">
+                            </div>
+                            <!-- /.member-img -->
+                            <div class="member__info">
+                                <h5 class="member__name">
+                                    <a href="">{{ $value->post_title }}</a>
+                                </h5>
+                                <p class="member__job">{{ $value->sub_title }}</p>
+                                <div class="mt-20 d-flex flex-wrap justify-content-between align-items-center">
+                                    <a href="{{ route('appointment') }}" class="btn btn__secondary btn__link btn__rounded">
+                                        <span>Make Appointment</span>
+                                        <i class="icon-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- /.member-info -->
+                        </div>
+                    @endforeach
+                    <!-- /.member -->
+                </div>
+                <!-- /.carousel -->
+            </div>
+            <!-- /.col-12 -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container -->
+</section>
+<!-- /.Team -->
+<!-- ========================
+     gallery
+    =========================== -->
+<section class="gallery  pt-60 pb-60 bg-primary-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-6 offset-lg-3">
+                <div class="heading text-center mb-60">
+                    <h3 class="heading__title">{{$mul_images->post_title}}</h3>
+                    <p class="heading__desc">
+                        {!! $mul_images->post_excerpt !!}
+                    </p>
+                </div>
+                <!-- /.heading -->
+            </div>
+            <div class="col-12">
+                <div class="slick-carousel " data-slick='{
+                    "slidesToShow": 4,
+                    "slidesToScroll": 2,
+                    "infinite": true,
+                    "pauseOnHover": true,
+                    "autoplay": true,
+                    "arrows": false,
+                    "dots": true,
+                    "responsive": [
+                        {
+                        "breakpoint": 992,
+                        "settings": {
+                            "slidesToShow": 2
+                        }
+                        },
+                        {
+                        "breakpoint": 767,
+                        "settings": {
+                            "slidesToShow": 2
+                        }
+                        },
+                        {
+                        "breakpoint": 480,
+                        "settings": {
+                            "slidesToShow": 1
+                        }
+                        }
+                    ]
+                    }'>
+                    @foreach($mul_images->images as $img)
+                        <a class="m-2 room-card" href="{{ $img->file_name ? asset('uploads/medium/'.$img->file_name) : asset('themes-assets/images/gallery/1.jpg') }}" data-fancybox="gallery-image"
+                            data-caption="{{ $img->title }}">
+                            <img src="{{$img->file_name ? asset('uploads/medium/'.$img->file_name) : asset('themes-assets/images/gallery/1.jpg') }}" alt="{{ $img->title }}">
+                            <div class="room-caption text-uppercase">{{ $img->title }}​</div>
+                        </a>
+                    @endforeach
+                </div>
+                <!-- /.gallery-images-wrapper -->
+            </div>
+            <!-- /.col-xl-5 -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container -->
+</section>
+<!-- /.gallery 2 -->
+<!-- ======================
+    How to Reach Us
+    ========================= -->
+<section class="work-process work-process-carousel nav-out  pt-60 pb-60">
+    <div class="container">
+        <div class="row ">
+            <div class="col-sm-12 col-md-12 col-lg-6 offset-lg-3">
+                <div class="heading text-center mb-60">
+                    <h2 class="heading__subtitle">How to Reach Us</h2>
+                    <h3 class="heading__title">Find the Fastest Route to Our Hospital from Key Locations</h3>
+                </div>
+                <!-- /.heading -->
+            </div>
+            <!-- /.col-lg-6 -->
+            <div class="col-12">
+                <div class="slick-carousel  " data-slick='{
+                    "slidesToShow": 4,
+                    "slidesToScroll": 1,
+                    "infinite": true,
+                    "pauseOnHover": true,
+                    "autoplay": true,
+                    "arrows": false,
+                    "dots": true,
+                    "responsive": [
+                        {
+                        "breakpoint": 992,
+                        "settings": {
+                            "slidesToShow": 2
+                        }
+                        },
+                        {
+                        "breakpoint": 767,
+                        "settings": {
+                            "slidesToShow": 2
+                        }
+                        },
+                        {
+                        "breakpoint": 480,
+                        "settings": {
+                            "slidesToShow": 1
+                        }
+                        }
+                    ]
+                    }'>
+                    <!-- How to Reach Us Section -->
+                    <!-- From Airport -->
+                    <div class="process-item m-2">
+                        <div class="process__icon text-secondary">
+                            <i class="icon-location"></i>
+                        </div>
+                        <h4 class="process__title">From Tribhuvan International Airport</h4>
+                        <p class="process__desc"> Direct driving route from the airport to our hospital. </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=Tribhuvan+International+Airport&destination=27.6754543,85.3102373&travelmode=driving"
+                            target="_blank" class="btn btn__secondary btn__link">
+                            <span>Get Directions</span>
+                            <i class="icon-arrow-right"></i>
+                        </a>
+                    </div>
+                    <!-- From Patan Durbar Square -->
+                    <div class="process-item m-2">
+                        <div class="process__icon text-secondary">
+                            <i class="icon-location"></i>
+                        </div>
+                        <h4 class="process__title">From Patan Durbar Square</h4>
+                        <p class="process__desc"> Quick and easy route from Patan Durbar Square. </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=Patan+Durbar+Square&destination=27.6754543,85.3102373&travelmode=driving"
+                            target="_blank" class="btn btn__secondary btn__link">
+                            <span>Get Directions</span>
+                            <i class="icon-arrow-right"></i>
+                        </a>
+                    </div>
+                    <!-- From Ring Road -->
+                    <div class="process-item m-2">
+                        <div class="process__icon text-secondary">
+                            <i class="icon-location"></i>
+                        </div>
+                        <h4 class="process__title">From Ring Road (Gwarko Area)</h4>
+                        <p class="process__desc"> Fastest access route from the Gwarko Ring Road area. </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=Gwarko+Ring+Road&destination=27.6754543,85.3102373&travelmode=driving"
+                            target="_blank" class="btn btn__secondary btn__link">
+                            <span>Get Directions</span>
+                            <i class="icon-arrow-right"></i>
+                        </a>
+                    </div>
+                    <!-- From Jawalakhel -->
+                    <div class="process-item m-2">
+                        <div class="process__icon text-secondary">
+                            <i class="icon-location"></i>
+                        </div>
+                        <h4 class="process__title">From Jawalakhel</h4>
+                        <p class="process__desc"> Short and convenient drive from Jawalakhel. </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=Jawalakhel+Lalitpur&destination=27.6754543,85.3102373&travelmode=driving"
+                            target="_blank" class="btn btn__secondary btn__link">
+                            <span>Get Directions</span>
+                            <i class="icon-arrow-right"></i>
+                        </a>
+                    </div>
+                    <!-- Open in Google Maps -->
+                    <div class="process-item m-2">
+                        <div class="process__icon text-secondary">
+                            <i class="icon-location"></i>
+                        </div>
+                        <h4 class="process__title">Open in Google Maps</h4>
+                        <p class="process__desc"> View our exact hospital location on Google Maps. </p>
+                        <a href="https://www.google.com/maps/place/Blood+and+Multispeciality+Hospital+Private+Hospital/@27.6754543,85.3076624,17z"
+                            target="_blank" class="btn btn__secondary btn__link">
+                            <span>View Location</span>
+                            <i class="icon-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- /.carousel -->
+            </div>
+        </div>
+        <!-- /.col-12 -->
+    </div>
+    <!-- /.row -->
+    </div>
+    <!-- /.container -->
+</section>
 
-            </div><!-- /.row -->
-        </div><!-- /.container -->
-    </section>
-    <!-- /.blog Grid -->
-@endif
 @stop

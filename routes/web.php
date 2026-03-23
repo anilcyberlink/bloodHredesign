@@ -26,6 +26,7 @@ Route::get('/donors', 'FrontendControllers\FrontpageController@members')->name('
 
 //Inquiry routes
 Route::post('trip-inquiry','FrontendControllers\FrontpageController@post_inquiry')->name('post-inquiry');
+Route::post('send-inquiry','FrontendControllers\FrontpageController@send_inquiry')->name('send-inquiry');
 //
 Route::post('trip-booking','FrontendControllers\FrontpageController@random_tripbooking')->name('random-trip');
 Route::post('vehicle-booking','FrontendControllers\FrontpageController@vehicle_booking')->name('vehicles-booking');
@@ -83,12 +84,13 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('admin/appointment', 'DashboardController@proposal_request')->name('appointment.index');
     Route::get('admin/proposal-delete/{id}', 'DashboardController@proposal_delete')->name('proposal-delete');
+    Route::get('admin/inquiries', 'DashboardController@inquiries')->name('inquiry.index');
+    Route::get('admin/inquiry-delete/{id}', 'DashboardController@inquiry_delete')->name('inquiry-delete');
     Route::get('admin/trip-booking', 'DashboardController@trip_booking')->name('trip-booking');
     Route::get('admin/trip-booking-delete/{id}', 'DashboardController@trip_booking_delete')->name('trip-booking-delete');
     Route::get('admin/vehicle-booking', 'DashboardController@vehicle_booking')->name('vehicle-booking');
     Route::get('admin/vehicle-booking-delete/{id}', 'DashboardController@vehicle_booking_delete')->name('vehicle-booking-delete');
     Route::get('admin/inquiry', 'DashboardController@inquiry')->name('inquiry');
-    Route::get('admin/inquiry-delete/{id}', 'DashboardController@inquiry_delete')->name('inquiry-delete');
     Route::get('admin/contact', 'DashboardController@contact_us')->name('contact');
     Route::get('admin/contact-delete/{id}', 'DashboardController@contact_us_delete')->name('contact-delete');
 
@@ -118,8 +120,14 @@ Route::middleware(['auth'])->group(function () {
         'admin/init' => 'AdminControllers\Settings\InitController',
 
     ]);
+    // Multiplephoto post
+    Route::get('adminimg/multiplephoto/{post_id}', 'AdminControllers\Posts\PostImageController@upload_form')->name('admin.multiplephoto');
+    Route::post('multiplephoto/store', 'AdminControllers\Posts\PostImageController@store')->name('multiplephoto.store');
+    Route::get('adminimg/multiplephoto/{post_id}/{id}/edit', 'AdminControllers\Posts\PostImageController@edit')->name('edit.multiplephoto');
+    Route::put('adminimg/multiplephoto/{id}', 'AdminControllers\Posts\PostImageController@update')->name('multiplephoto.update');
+    Route::delete('adminimg/multiplephoto/{id}', 'AdminControllers\Posts\PostImageController@destroy');
 
-    Route::resource('admin.multiplephoto', 'AdminControllers\Posts\PostImageController');
+    // Route::resource('admin.multiplephoto', 'AdminControllers\Posts\PostImageController');
     Route::resource('admin.multiplevideo', 'AdminControllers\Posts\MultipleVideoController');
     Route::resource('admin.circular', 'AdminControllers\Circulars\CircularController');
     Route::resource('admin.multiplebanner', 'AdminControllers\MultipleBanners\MultipleBannerController');

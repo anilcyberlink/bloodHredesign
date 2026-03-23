@@ -401,3 +401,8 @@ function galleryname($id){
   $data = ImageGalleryCategoryModel::where('id',$id)->first();
   return $data->category;
 }
+function has_postimage($id)
+{
+    $data = PostImageModel::where('post_id', $id)->count();
+    return $data;
+}
