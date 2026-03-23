@@ -15,5 +15,8 @@ class PostModel extends Model
     public function associated_posts()
     {
         return $this->hasMany('App\Models\Posts\AssociatedPostModel', 'post_id');
+    }public function images()
+    {
+        return $this->hasMany('App\Models\Posts\PostImageModel', 'post_id');
     }
 }

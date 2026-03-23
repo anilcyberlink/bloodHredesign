@@ -43,6 +43,7 @@
                             Request::segment(2) == 'services' ||
                             Request::segment(2) == 'find-a-doctor' ||
                             Request::segment(2) == 'news-media' ||
+                            Request::segment(2) == 'images' ||
                             Request::segment(2) == 'contact-us')
                         <a class="accordion-toggle menu-open">
                         @else
@@ -291,7 +292,7 @@
                 </li>
             @endif
 
-            @if (checkAuth(15))
+            @if (checkAuth(1))
                 <li class="{{ Request::segment(2) == 'appointment' ? 'active' : '' }}">
                     <a href="{{ url('admin/appointment') }}">
                         <span class="fa fa-file-image-o text-info" aria-hidden="true"></span>
@@ -304,6 +305,14 @@
                         <span class="sidebar-title">Donors</span>
                     </a>
                 </li> -->
+            @endif
+            @if (checkAuth(1))
+                <li class="{{ Request::segment(2) == 'inquiries' ? 'active' : '' }}">
+                    <a href="{{ url('admin/inquiries') }}">
+                        <span class="fa fa-file-image-o text-info" aria-hidden="true"></span>
+                        <span class="sidebar-title">Inquiries</span>
+                    </a>
+                </li>
             @endif
             @if (checkAuth(12))
                 <li class="{{ Request::segment(2) == 'settings' ? 'active' : '' }}">

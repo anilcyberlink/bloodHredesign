@@ -86,14 +86,7 @@ class   DashboardController extends Controller
         }
     }
 
-    public function inquiry_delete(Request $request)
-    {
-        $id=Inquiry::findorfail($request->id);
-        if ($id->delete())
-        {
-            return back()->with('success','Inquiry deleted');
-        }
-    }
+
 
     public function contact_us_delete(Request $request)
     {
@@ -116,6 +109,21 @@ class   DashboardController extends Controller
         if ($id->delete())
         {
             return back()->with('success','Appointment deleted successfully');
+        }
+    }
+    public function inquiries()
+    {
+        $data=Inquiry::all();
+        // dd($data);
+        return view('admin.proposal.inquiry',compact('data'));
+    }
+
+    public function inquiry_delete(Request $request)
+    {
+        $id=Inquiry::findorfail($request->id);
+        if ($id->delete())
+        {
+            return back()->with('success','Inquiry deleted');
         }
     }
 }

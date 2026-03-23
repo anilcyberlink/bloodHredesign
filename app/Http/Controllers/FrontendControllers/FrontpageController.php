@@ -48,9 +48,14 @@ class FrontpageController extends Controller
         $news = PostTypeModel::where('id', 30)->first();
         $media = PostModel::where(['post_type' => '30', 'show_in_home' => '1', 'status' => '1'])->take(3)->get();
         $about = PostTypeModel::where('id', 27)->first();
+        $team = PostTypeModel::where('id', 29)->first();
+        $teams = PostModel::where(['post_type' => $team->id,'status' => '1'])->orderBy('home_order', 'asc')->get();
+        $contact_us = PostTypeModel::where('id', 31)->first();
         $whyus = AssociatedPostModel::where(['post_id' => '148'])->get();
+        $mul_images = PostModel::where('id', 230)->with('images')->first();
 
-        return view('themes.default.frontpage', compact('whyus', 'service', 'media', 'about', 'banner', 'services', 'news'));
+        // dd($mul_images);
+        return view('themes.default.frontpage', compact('whyus', 'service', 'media', 'about', 'banner', 'services', 'news','team','teams','contact_us','mul_images'));
     }
 
     public function posttype(Request $request, $uri)
@@ -62,7 +67,7 @@ class FrontpageController extends Controller
 
         $tmpl['template'] = 'page';
 
-        // dump($data);
+        // dd($data);
         if ($data) {
             if ($data['template'] == 'posttypeTemplate-service') {
                 $posts = [];
@@ -118,8 +123,7 @@ class FrontpageController extends Controller
             }
         }
         // die;
-        // dump($posts);
-        // <!-- dump($posts); -->
+        // dd($data,$posts);
         $country = CountryModel::all();
         $related = AssociatedPostModel::where('post_id', 114)->get();
         $category = PostCategoryModel::where('post_type', 26)->get();
@@ -408,7 +412,26 @@ class FrontpageController extends Controller
         }
     }
 
+    public function send_inquiry(Request $request)
+    {return back()->with('message', 'Appointment booked successfully');
+        // dd($request->all());
+        $request->validate([
+            'full_name' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email',
+            'message' => 'required',
+        ]);
+        Inquiry::create([
+            'full_name' => $request->full_name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'subject' => $request->subject,
+            'message' => $request->message,
+        ]);
 
+        return redirect()->back()->with('message', 'Inquiry sent successfully.');
+    }
 
     public function post_inquiry(Request $request)
     {

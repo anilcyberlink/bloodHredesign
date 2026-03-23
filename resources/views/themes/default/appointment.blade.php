@@ -22,7 +22,7 @@
                     <p class="alert alert-success">{{ Session::get('message') }}</p>
                 </div>
             @endif
-            
+
             @if ($errors->any())
                 <div class="alert alert-danger" style="color:red">
                     <ul>
